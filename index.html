@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorry, Jessica 🧸</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffd6e3; --bg2:#ffe9d6; --bg3:#e9d6ff;
+  --card:#fffaf5; --ink:#5a2a3c; --soft:#8a5a6b; --rose:#e8557f; --rose2:#ff8fab;
+  --bear:#c98e5b; --bear2:#e3b88a; --muzzle:#f6dcb9;
+  --ink-on-rose:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#3a1a2a; --bg2:#2a1a3a; --bg3:#1f1a33;
+    --card:#2f2030; --ink:#ffe3ec; --soft:#e8bccb; --rose:#ff7da3; --rose2:#ff5c8a;
+    --ink-on-rose:#2a0f1a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#3a1a2a; --bg2:#2a1a3a; --bg3:#1f1a33;
+  --card:#2f2030; --ink:#ffe3ec; --soft:#e8bccb; --rose:#ff7da3; --rose2:#ff5c8a;
+  --ink-on-rose:#2a0f1a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+  background-attachment:fixed;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:24px 16px;overflow-x:hidden;
+}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+.stage{position:relative;width:100%;max-width:420px;text-align:center}
+.card{
+  background:var(--card);border-radius:28px;padding:28px 24px 30px;
+  box-shadow:0 20px 50px rgba(232,85,127,.28);
+  border:3px dashed var(--rose2);
+}
+.bear{width:150px;height:150px;margin:-78px auto 6px;display:block;animation:sway 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(4deg)}}
+h1{font-family:'Caveat',cursive,'Segoe Script';font-size:3.1rem;line-height:1;margin:6px 0 4px;color:var(--rose);font-weight:700}
+.sub{font-family:'Caveat',cursive;font-size:1.6rem;margin:0 0 14px;color:var(--soft)}
+.msg{font-size:1.02rem;line-height:1.65;margin:0 0 12px;color:var(--ink);text-align:left}
+.sign{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--rose);margin:16px 0 18px}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center;min-height:56px;flex-wrap:wrap}
+button{
+  font:600 1rem 'Quicksand',system-ui,sans-serif;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;
+  transition:transform .15s;
+}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.yes{background:var(--rose);color:var(--ink-on-rose);box-shadow:0 6px 16px rgba(232,85,127,.4)}
+.yes:hover{transform:scale(1.06)}
+.no{background:transparent;color:var(--soft);border:2px solid var(--soft)}
+.no.run{position:fixed;z-index:5}
+
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:3;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3));transition:opacity .6s,visibility .6s}
+.cover.gone{opacity:0;visibility:hidden}
+.envelope{font-size:5.5rem;animation:sway 2s ease-in-out infinite;cursor:pointer;background:none;padding:0;line-height:1}
+.cover p{font-family:'Caveat',cursive;font-size:2rem;margin:0;color:var(--rose)}
+.reveal{opacity:0;transform:translateY(24px) scale(.96);transition:all .8s .2s}
+.reveal.on{opacity:1;transform:none}
+
+.happy{display:none}
+.happy.show{display:block;animation:pop .6s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.happy h2{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--rose);margin:6px 0}
+.happy p{margin:0;color:var(--ink);line-height:1.6}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<div class="cover" id="cover">
+  <button class="envelope" id="open" aria-label="Open the card">💌</button>
+  <p>Jessica, this is for you</p>
+  <small style="color:var(--soft)">Tap the envelope</small>
+</div>
+
+<main class="stage reveal" id="stage">
+  <section class="card" id="card">
+    <svg class="bear" viewBox="0 0 150 150" role="img" aria-label="A teddy bear holding a heart">
+      <circle cx="38" cy="38" r="20" fill="var(--bear)"/><circle cx="38" cy="38" r="11" fill="var(--bear2)"/>
+      <circle cx="112" cy="38" r="20" fill="var(--bear)"/><circle cx="112" cy="38" r="11" fill="var(--bear2)"/>
+      <circle cx="75" cy="68" r="44" fill="var(--bear)"/>
+      <ellipse cx="75" cy="84" rx="20" ry="15" fill="var(--muzzle)"/>
+      <circle cx="58" cy="62" r="5" fill="#3a1f1a"/><circle cx="92" cy="62" r="5" fill="#3a1f1a"/>
+      <circle cx="59.5" cy="60.5" r="1.6" fill="#fff"/><circle cx="93.5" cy="60.5" r="1.6" fill="#fff"/>
+      <ellipse cx="75" cy="77" rx="6" ry="4.5" fill="#3a1f1a"/>
+      <path d="M68 87 Q75 94 82 87" stroke="#3a1f1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="46" cy="78" r="6" fill="#ff8fab" opacity=".6"/><circle cx="104" cy="78" r="6" fill="#ff8fab" opacity=".6"/>
+      <path d="M60 128 q-20 -8 -8 -22 q10 -8 23 6 q13 -14 23 -6 q12 14 -8 22 l-15 12z" fill="#e8557f"/>
+      <ellipse cx="40" cy="118" rx="12" ry="9" fill="var(--bear)"/><ellipse cx="110" cy="118" rx="12" ry="9" fill="var(--bear)"/>
+    </svg>
+
+    <div id="ask">
+      <h1>I’m sorry, Jessica</h1>
+      <p class="sub">I really mean it 💗</p>
+      <p class="msg">I’m sorry I hung up on you while you were telling me about your friends. I know it mattered to you, and I should have listened.</p>
+      <p class="msg">My mom walked in and I panicked and cut the call. I should have just said “one minute” instead. That wasn’t fair to you.</p>
+      <p class="msg">Can you tell me again? I want to hear all of it this time. 🧸</p>
+      <p class="sign">Sorry again ❤️</p>
+      <div class="btns" id="btns">
+        <button class="yes" id="yes">I forgive you 💕</button>
+        <button class="no" id="no">Still mad</button>
+      </div>
+    </div>
+
+    <div class="happy" id="happy">
+      <h2>Thank you, Jessica! 🥹</h2>
+  <p>You just made my whole day. I promise to listen better. 💖</p>
+  <p style="margin-top:12px">If you really forgive me and trust that I won’t let this happen again, please unblock me on WhatsApp. 🥺</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var cover=document.getElementById('cover'),stage=document.getElementById('stage');
+  var yes=document.getElementById('yes'),no=document.getElementById('no');
+  var hearts=document.getElementById('hearts');
+  var icons=['💗','💖','💕','🌸','🧸','✨'];
+
+  function spawn(n){
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.textContent=icons[Math.floor(Math.random()*icons.length)];
+      s.style.left=Math.random()*100+'%';
+      s.style.fontSize=(14+Math.random()*22)+'px';
+      s.style.animationDuration=(7+Math.random()*8)+'s';
+      s.style.animationDelay=(Math.random()*6)+'s';
+      hearts.appendChild(s);
+    }
+  }
+  spawn(18);
+
+  document.getElementById('open').addEventListener('click',function(){
+    cover.classList.add('gone');
+    stage.classList.add('on');
+  });
+
+  var moved=false;
+  function dodge(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    var w=window.innerWidth,h=window.innerHeight,bw=no.offsetWidth,bh=no.offsetHeight;
+    if(!moved){moved=true;no.classList.add('run');}
+    no.style.left=Math.max(8,Math.random()*(w-bw-16))+'px';
+    no.style.top=Math.max(8,Math.random()*(h-bh-16))+'px';
+    no.textContent=['Still mad','Are you sure?','Try again 🥺','Pretty please?'][Math.floor(Math.random()*4)];
+  }
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',dodge);
+
+  yes.addEventListener('click',function(){
+    document.getElementById('ask').style.display='none';
+    document.getElementById('happy').classList.add('show');
+    no.style.display='none';
+    spawn(40);
+  });
+})();
+</script>
+</body>
+</html>
